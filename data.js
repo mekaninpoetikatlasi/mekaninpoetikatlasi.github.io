@@ -6,7 +6,7 @@ const FLOORS = [
   {id:"cati", label:"Çatı", img:"assets/plan_cati.jpg"}
 ];
 const WORKS = [
-  {"id": "gorkem", "author": "Görkem Özçelik", "color": "#27cec0", "title": "Çatıdan Avluya", "place": "Çatı, +12.80", "points": [{"floor": "cati", "x": 25.7, "y": 37.4}], "tags": ["ölçek"], "poemImg": "assets/gorkem_siir.jpg", "video": "assets/gorkem_film.mp4", photos:[
+  {"id": "gorkem", "author": "Görkem Özçelik", "color": "#27cec0", "title": "Çatıdan Avluya", "place": "Çatı, +12.80", "points": [{"floor": "cati", "x": 25.7, "y": 37.4}], "tags": ["ölçek"], "poem": "Çakıl adımlarımı sayıyor.\nDurunca klimalar duyuluyor.\nParapet boyumu aşıyor,\nrüzgâr yine de ensemde.\n\nAvlu aşağıda, avcumu açsam sığacak.\nAşağıdakiler bağırmadıkça\nsesleri yukarı çıkmıyor.\nBen küçülmüyorum, avlu küçülüyor.\n\nMinare hep göze çarpıyor;\nbenim gözümse onu çevreleyen dağlarda.\nSis iniyor, minareyi belinden siliyor,\ndağlar ondan önce gitmiş.\n\nSaat dört yirmi: gölge,\nkıvrık duvara boylu boyunca yatmış.\nOturuyorum.\nGüneş çatıyı benden önce bırakıyor.\n\nAvuçtaki avlu, silinen minare,\nsayılan adımlar, ensedeki rüzgâr.\nKalkıyorum.\nÇakıl saymayı bırakmıyor.", "video": "assets/gorkem_film.mp4", photos:[
       {src:"assets/gorkem_bulut.jpg", cap:"Bulutlu, yağışlı hava"},
       {src:"assets/gorkem_gunes.jpg", cap:"Açık hava, yan ışık"},
       {src:"assets/gorkem_minare.jpg", cap:"Minare ve cephe"},
@@ -17,7 +17,7 @@ const WORKS = [
     title:"Bir Eşik, Bir Nefes", place:"Avluya açılan cam kapı (iki katta işaretli)",
     points:[{"floor": "Z", "x": 16.4, "y": 36.9}],
     tags:["eşik","mola","sessizlik"],
-    poemImg:"assets/muhammet_siir.jpg",
+    poem:"Bir kapı açılır, geride kalır telaş,\nÖnümde uzanır gökyüzü, sessizce yavaş yavaş.\nBir adımda değişir içimdeki dünya,\nAvlu olur bazen insana en güzel mola.\n\nBir ders arası düşer avlunun sessizliğine,\nKahveler, çaylar eşlik eder dost sohbetine.\nKimi kısa bir mola verir günün telaşına,\nKimi bir nefeslik ara bulur kendi dünyasına.\n\nBir eşik uzanır iki ayrı dünya arasında,\nBiri günün telaşı, diğeri huzur avlusunda.\nHer adımda biraz daha uzaklaşır yorgunluk,\nİnsanın içine dolar gökyüzünden bir ferahlık.\n\nBazen insanın ihtiyacı uzaklara gitmek değil,\nBir an durup kendine ayırdığı küçücük bir yer.\nVe anlar ki huzur, büyük şeylerde değil,\nHer gün geçtiği bir kapının ötesinde gizliymiş meğer.",
     photos:[
       {src:"assets/muhammet_foto1.jpg", cap:"Cam kapı"},
       {src:"assets/muhammet_foto2.jpg", cap:"Kapıdan avluya bakış"}
