@@ -25,29 +25,15 @@ const WORKS = [
   },
   {
     id:"ekin", author:"Ekin Biçerler", color:"#2753ce",
-    title:"Görebilmek", place:"Avlunun cama dönük yüzü",
+    title:"Mimarlığın 7 Büyük Günahı", place:"Avlunun cama dönük yüzü",
     points:[{"floor": "Z", "x": 53.8, "y": 36.3}],
-    tags:["su","kot farkı","ışık","yansıma"],
-    poem:`Ses duvardan duvara çarpıp
-kimsenin kulağında kalmıyor.
-
-Kimse çizmemiş suyun gideceği yeri.
-Yağmur yağınca kot farkı konuşuyor:
-zeminde bir göl,
-avluya kimsenin vermediği bir çizim gibi.
-
-Camlar ışığı tutuyor, göle bırakıyor.
-Camiye, yürüyüş yoluna dönük yüzü
-en çok işte bu güzelleştiriyor.
-
-Tasarım vardı belki,
-görünce anladım ki
-tasarım bakmaktan ibaret değildi.`,
+    tags:[],
+    poem:"Sessizliği kıskanır sağır olmak istemeyene öfkelenir,\nKendi yankısına âşık olur, huzur arayanı sesle sınar.\nRüzgârın yönünü bilmeden göğe meydan okur,\nAvlusunda fırtına kopar, kendi kusurunda boğulur.\nMinare yükselir göğe, şehveti yükseklerde saklı,\nHer yapıdan üstün olmak mıdır amacı .\nDüşünmeden çizilen duvarlar, tembelliğin mirası,\nBiraz akıl, biraz özen; eksiktir tasarımın esası.\nGösterişe harcanır nice emek, nice kaynak,\nAçgözlülük büyürken insan kalır uzak.\nYağmur yağar, yollar değişir, suya yenilir adımlar,\nMimarın çizdiği rotayı kullanıcı yeniden yazar.\nYedi günah bir yapıda, her köşesinde bir iz,\nDışarıdan heybetli görünür, içinde derin bir sessizlik.",
     photos:[
       {src:"assets/ekin_foto1.jpg", cap:"Yağmurlu avlu"},
       {src:"assets/ekin_foto2.jpg", cap:"Minare ve cephe"}
     ],
-    video:"assets/ekin_video.mp4"
+    video:"assets/ekin_film.mp4"
   },
   {"id": "k0", "author": "Yusuf", "color": "#27ce73", "title": "Yusuf", "place": "Üretim yakında eklenecek", "points": [{"floor": "B", "x": 28.1, "y": 15.6}], "tags": []},
   {"id": "k1", "author": "Hasan", "color": "#273dce", "title": "Hasan", "place": "Üretim yakında eklenecek", "points": [{"floor": "Z", "x": 42.8, "y": 4.4}], "tags": []},
