@@ -181,6 +181,22 @@ details p{white-space:pre-wrap;line-height:1.6}
  .tur-btn+.tur-btn,.tur-info+.tur-btn{border-left:1px solid var(--hair)}
 }
 @media(prefers-reduced-motion:reduce){#panel{transition:none!important}}
+
+/* Hareket denemesi */
+@media(min-width:1001px){
+ #panel{transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
+ #panel.open{transform:none;transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes yuksel{from{opacity:0;translate:0 14px}}
+@keyframes belir{from{opacity:0}}
+@keyframes konum{from{opacity:0;scale:0}}
+#panel.open>:not(.bar){animation:yuksel .45s cubic-bezier(.2,.7,.2,1) both}
+#panel.open>:nth-child(3){animation-delay:.06s}
+#panel.open>:nth-child(4){animation-delay:.12s}
+#panel.open>:nth-child(n+5){animation-delay:.18s}
+#stage>img{animation:belir .4s ease both}
+#mks.yeni .mk::before,#mks.yeni .mk::after{animation:konum .4s .15s cubic-bezier(.3,1.6,.5,1) both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>MEKÂNIN<br>POETİK ATLASI</h1><span>Mimarlık Fakültesi</span></header>
 <aside>
@@ -216,7 +232,7 @@ function drawSide(){
 function loadFloor(){
   const id=floor,f=FLOORS.find(x=>x.id===id);const st=$('#stage');st.innerHTML='';
   const img=new Image();img.draggable=false;img.alt=PAFTA[id].ad+' planı';
-  img.onload=()=>{if(id!==floor)return;nat={w:img.naturalWidth,h:img.naturalHeight};st.style.width=nat.w+'px';st.style.height=nat.h+'px';img.style.width=nat.w+'px';img.style.height=nat.h+'px';fit();if(focusAfter){focusOn(focusAfter);focusAfter=null}marks()};
+  img.onload=()=>{if(id!==floor)return;nat={w:img.naturalWidth,h:img.naturalHeight};st.style.width=nat.w+'px';st.style.height=nat.h+'px';img.style.width=nat.w+'px';img.style.height=nat.h+'px';fit();marks();const b=$('#mks');if(!focusAfter)b.classList.add('yeni');setTimeout(()=>b.classList.remove('yeni'),600);if(focusAfter){focusOn(focusAfter);focusAfter=null}};
   img.src=f.img;st.appendChild(img);
   const mk=document.createElement('div');mk.id='mks';st.appendChild(mk);
   drawSide();
@@ -267,12 +283,24 @@ function alan(){const m=$('#map'),P=$('#panel'),acik=P.classList.contains('open'
   if(mobil.matches){if(acik)h=Math.max(120,innerHeight-parseFloat(getComputedStyle(P).bottom||0)-P.offsetHeight-m.getBoundingClientRect().top)}
   else{if(acik)w-=P.offsetWidth;if(tur)h-=56}
   return {w:w,h:h}}
-function fit(){const a=alan(),s=Math.min(a.w/nat.w,a.h/nat.h)*(mobil.matches?1:.96);
-  fitS=s;view={s:s,x:(a.w-nat.w*s)/2,y:(a.h-nat.h*s)/2};lastS=0;apply()}
-function zoomAt(f,cx,cy){const a=alan();if(cx==null){cx=a.w/2;cy=a.h/2}
+/* kamera: görünümü hedefe yumuşakça götürür; kullanıcı dokununca durur */
+let ucus=0;
+const sakin=matchMedia('(prefers-reduced-motion:reduce)');
+function dur(){cancelAnimationFrame(ucus)}
+function uc(to){dur();if(sakin.matches){view=to;apply();return}
+  const a=alan(),mx=a.w/2,my=a.h/2,f={...view},t0=performance.now(),
+    c0={x:(mx-f.x)/f.s,y:(my-f.y)/f.s},c1={x:(mx-to.x)/to.s,y:(my-to.y)/to.s};
+  const adim=t=>{const k=Math.min(1,Math.max(0,(t-t0)/650)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,
+      s=f.s*Math.pow(to.s/f.s,e);
+    view={s:s,x:mx-(c0.x+(c1.x-c0.x)*e)*s,y:my-(c0.y+(c1.y-c0.y)*e)*s};apply();
+    if(k<1)ucus=requestAnimationFrame(adim)};
+  ucus=requestAnimationFrame(adim)}
+function fit(yumusak){dur();const a=alan(),s=Math.min(a.w/nat.w,a.h/nat.h)*(mobil.matches?1:.96);
+  fitS=s;const to={s:s,x:(a.w-nat.w*s)/2,y:(a.h-nat.h*s)/2};if(yumusak===true){uc(to);return}view=to;lastS=0;apply()}
+function zoomAt(f,cx,cy){dur();const a=alan();if(cx==null){cx=a.w/2;cy=a.h/2}
   const ns=Math.min(Math.max(view.s*f,.08),4);const k=ns/view.s;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.s=ns;apply()}
 function focusOn(p){const m=$('#map'),a=alan(),s=Math.max(view.s,Math.min(m.clientWidth/nat.w,m.clientHeight/nat.h)*(mobil.matches?2.2:1.6));
-  view.s=s;view.x=a.w/2-(p.x/100*nat.w)*s;view.y=a.h/2-(p.y/100*nat.h)*s;apply()}
+  uc({s:s,x:a.w/2-(p.x/100*nat.w)*s,y:a.h/2-(p.y/100*nat.h)*s})}
 const CARPI='<button id="close" aria-label="Kapat"><svg viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16"/></svg></button>';
 /* şiir görselinin panelde görünen bölümü: [sol, üst, genişlik, yükseklik] ve görselin boyu, piksel. Dokununca tamamı açılır. */
 const KADRAJ={gorkem:[129,366,440,752,910,1287],muhammet:[54,0,487,790,595,842]};
@@ -298,7 +326,7 @@ function show(id,fl){
 document.addEventListener('click',function(e){
   if(moved>4&&e.target.closest('#map')){moved=0;return}
   if(!e.target.closest('#clpop')&&!e.target.closest('.mk.cl'))closeCl();
-  const f=e.target.closest('[data-f]');if(f){if(f.dataset.f!==floor){floor=f.dataset.f;focusAfter=null;loadFloor()}else fit();return}
+  const f=e.target.closest('[data-f]');if(f){if(f.dataset.f!==floor){floor=f.dataset.f;focusAfter=null;loadFloor()}else fit(true);return}
   const w=e.target.closest('.who');if(w){show(w.dataset.w);return}
   const g=e.target.closest('[data-go]');if(g){const a=g.dataset.go.split('|');show(a[0],a[1]);return}
   const m=e.target.closest('.mk');if(m){if(m.dataset.cl){openCl(m.dataset.cl.split(','),+m.dataset.px,+m.dataset.py);return}show(m.dataset.w);return}
@@ -306,11 +334,11 @@ document.addEventListener('click',function(e){
   if(e.target.closest('#close')){$('#panel').classList.remove('open');document.querySelectorAll('#panel video,#panel audio').forEach(v=>v.pause());return}
   if(e.target.closest('#lb'))$('#lb').style.display='none';
 });
-$('#zi').onclick=()=>zoomAt(1.4);$('#zo').onclick=()=>zoomAt(1/1.4);$('#zr').onclick=fit;
+$('#zi').onclick=()=>zoomAt(1.4);$('#zo').onclick=()=>zoomAt(1/1.4);$('#zr').onclick=()=>fit(true);
 const map=$('#map');
 map.addEventListener('wheel',e=>{if(e.target.closest('#clpop'))return;e.preventDefault();const r=map.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 let drag=null,moved=0,pts=new Map(),pin=0;
-const tut=e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y}};
+const tut=e=>{dur();drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y}};
 map.addEventListener('pointerdown',e=>{if(!pts.size)moved=0;if(e.target.closest('.zoom,#clpop'))return;pts.set(e.pointerId,e);
   if(pts.size===2){const a=[...pts.values()];pin=Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY)}
   tut(e)});
